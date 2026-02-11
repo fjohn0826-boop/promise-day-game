@@ -7,7 +7,6 @@ body {
   justify-content: center;
   align-items: center;
 }
-
 .door {
   text-align: center;
   background: #fffaf3;
@@ -630,4 +629,372 @@ button {
   width: auto;
   height: 75%;         /* fills container height */
 }
+/* ================= TERRACE MEMORY SCENE ================= */
 
+.terrace-scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  color: white;
+background: url("terrace-night.png") center top / cover no-repeat;
+background-color: #0a1028; /* night sky color */
+}
+.terrace-scene::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(0,0,0,0) 55%, rgba(5,10,25,0.6) 85%);
+  z-index: 2;
+}
+.terrace-scene::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  top: 0;
+  left: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.15;
+  z-index: 1;
+}
+/* ✨ Twinkling stars animation */
+@keyframes twinkleStars {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.35; }
+}
+
+.terrace-scene.twinkle::before {
+  animation: twinkleStars 2s ease-in-out infinite;
+}
+/* 🌙 Warm memory glow */
+.terrace-glow {
+  position: absolute;
+  bottom: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255,220,160,0.35) 0%, rgba(255,200,120,0.18) 40%, transparent 70%);
+  filter: blur(25px);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 2;
+}
+
+.terrace-glow.active {
+  opacity: 1;
+}
+
+/* Characters */
+.character {
+  position: absolute;
+  bottom: 38%;      /* move down onto terrace floor */
+  height: 18%;
+  z-index: 3;
+  filter: drop-shadow(0 12px 14px rgba(0,0,0,0.8));
+}
+
+.character.you {
+  left: 60%;
+}
+
+.character.her {
+  left: 62%;
+}
+
+/* Dialogue */
+.dialogue-box {
+  position: absolute;
+  bottom: 58%;
+  left: 40%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.65);
+  padding: 18px 30px;
+  border-radius: 14px;
+  text-align: center;
+  z-index: 5;
+  max-width: 520px;
+  backdrop-filter: blur(4px);
+  font-size: 18px;
+}
+
+.dialogue-box button {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: none;
+  background: #ffffff22;
+  color: white;
+  cursor: pointer;
+}
+
+/* Answer Box */
+.answer-box {
+  position: absolute;
+  bottom: 8%;
+  left: 40%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 5;
+}
+
+.answer-box input {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  margin-top: 8px;
+}
+.mcq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 15px;
+  align-items: center;
+}
+
+.mcq-options button {
+  width: 260px;
+  padding: 10px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.5);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+.mcq-options button {
+  box-shadow: 0 0 10px rgba(255,255,255,0.15);
+}
+.mcq-options button:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+.fade-out {
+  animation: fadeOutScene 2s forwards;
+}
+
+@keyframes fadeOutScene {
+  to { opacity: 0; transform: scale(1.03); }
+}
+/* ================= BEACH MEMORY SCENE ================= */
+
+.beach-scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.beach-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beach-dialogue {
+  position: absolute;
+  top: 20%;
+  right: 3%;
+  background: rgba(0,0,0,0.55);
+  padding: 18px 28px;
+  border-radius: 14px;
+  text-align: left;
+  z-index: 5;
+  max-width: 420px;
+  backdrop-filter: blur(4px);
+  font-size: 18px;
+}
+
+.beach-dialogue button {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: none;
+  background: #ffffff22;
+  color: white;
+  cursor: pointer;
+}
+
+.beach-answer-box {
+  position: absolute;
+  bottom: 12%;
+  right: 3%;
+  text-align: left;
+  z-index: 5;
+  max-width: 420px;
+}
+.fade-to-memory {
+  animation: memoryDissolve 3s forwards;
+}
+
+@keyframes memoryDissolve {
+  0% { opacity: 1; filter: blur(0px) brightness(1); }
+  40% { filter: blur(2px) brightness(1.4); }
+  100% { opacity: 0; filter: blur(6px) brightness(0.8); }
+}
+/* 🌆 CAFE SCENE UI */
+.cafe-dialogue {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-align: left;
+  z-index: 5;
+  max-width: 300px;
+  backdrop-filter: blur(4px);
+  font-size: 14px;
+}
+
+.cafe-answer-box {
+  position: absolute;
+  top: 18%;
+  left: 4%;
+  text-align: left;
+  z-index: 5;
+  max-width: 300px;
+}
+
+.cafe-answer-box button {
+  display: block;
+  margin: 6px 0;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.fade-to-evening {
+  animation: eveningFade 3s forwards;
+}
+
+@keyframes eveningFade {
+  0% { opacity: 1; filter: brightness(1) blur(0px); }
+  40% { filter: brightness(0.8) blur(2px); }
+  100% { opacity: 0; filter: brightness(0.4) blur(5px); }
+}
+.cafe-scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a1a1a 30%, #000 100%);
+}
+.cafe-scene .scene-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* fills screen */
+  object-position: center 60%; /* keeps you both visible */
+  z-index: 1;
+}
+
+.cafe-scene::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url("images/cafe-bg.jpg") center/cover no-repeat;
+  filter: blur(25px) brightness(0.5);
+  transform: scale(1.1);
+  z-index: 0;
+}
+/* FINAL ROOM */
+.final-room {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: black;
+}
+
+.final-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 2s ease;
+}
+
+.blurred {
+  filter: blur(20px) brightness(0.7);
+}
+
+/* HEART */
+.heart {
+  position: absolute;
+  width: 120px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+  transition: opacity 1s ease;
+  z-index: 5;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ENVELOPE */
+.envelope {
+  position: absolute;
+  width: 140px;
+  left: 55%;
+  bottom: 20%;
+  cursor: pointer;
+  z-index: 6;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+/* LETTER */
+.letter {
+  position: absolute;
+  width: 60%;
+  height: 70%;
+  left: 20%;
+  top: 15%;
+  background: rgba(255, 248, 230, 0.95);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.hidden {
+  display: none;
+}
+/* Final Letter Image */
+.final-letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  max-width: 80%;
+  max-height: 85%;
+  z-index: 20;
+  opacity: 0;
+  transition: all 1s ease;
+  pointer-events: none;
+}
+
+.final-letter.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}

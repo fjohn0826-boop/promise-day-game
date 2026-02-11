@@ -45,7 +45,9 @@ if (today === "2026-02-07") {
 } else if (today === "2026-02-08") {
   // Propose Day (tomorrow) → render ticket room instead of note
   enterTicketRoom(); // we will create this next
-} else {
+} else if (today === "2026-02-11") {
+  enterTerraceMemory();
+}else {
   // fallback
   const theme = themes[todayTheme];
   document.body.style.background = theme.background;
@@ -139,161 +141,261 @@ function enterRoseRoom() {
   petalContainer.appendChild(petal);
 }
 }
-function enterTicketRoom() {
-  document.body.style.background = "#f0e2d0";
 
+function enterTerraceMemory() {
   document.body.innerHTML = `
-    <div class="ticket-room">
-      <div class="room-background">
-        <img src="ticket_room_bg.png" class="room-bg">
-        <img src="ticket.png" class="ticket" id="ticket">
-        <p class="instruction">A little journey awaits you…</p>
+    <div class="terrace-scene">
+    <div class="terrace-glow"></div>
+
+      <div class="sky-layer"></div>
+      <div class="moon"></div>
+      <div class="city-line"></div>
+      <div class="terrace-floor"></div>
+
+      <img src="you_terrace.png" class="character you">
+      <img src="her_terrace.png" class="character her">
+
+      <div class="dialogue-box">
+        <p id="terraceDialogue">Do you remember this night…?</p>
+        <button onclick="nextTerraceLine()">...</button>
       </div>
 
-      <audio autoplay loop>
-        <source src="soft_wind.mp3">
-      </audio>
-    </div>
-  `;
+      <div class="answer-box" id="terraceAnswerBox" style="display:none;">
+  <p>What made that night special?</p>
 
-  const ticket = document.getElementById("ticket");
+  <div class="mcq-options">
+    <button onclick="checkTerraceAnswer(1)">25/12/23</button>
+    <button onclick="checkTerraceAnswer(2)">1/1/24</button>
+    <button onclick="checkTerraceAnswer(3)">25/11/23</button>
+  </div>
 
-  ticket.addEventListener("mouseenter", () => {
-    ticket.style.transform = "translateY(-10px) rotate(-2deg)";
-  });
-
-  ticket.addEventListener("mouseleave", () => {
-    ticket.style.transform = "translateY(0) rotate(0)";
-  });
-
-  ticket.addEventListener("click", () => {
-    ticket.style.transition = "all 1s ease";
-    ticket.style.transform = "translateY(-500px) rotate(10deg) scale(0.5)";
-    ticket.style.opacity = "0";
-
-    setTimeout(enterMapJourney, 1200);
-  });
-}
-function enterMapJourney() {
-  document.body.innerHTML = `
-    <div class="map-journey-room">
-      <img src="map_journey_bg.png" class="map-bg">
-
-      <svg class="journey-path" width="100%" height="100%">
-        <path id="route"
-          d="M180,180 C220,220 300,280 380,320 S500,400 600,460 S720,540 820,600 S900,650 950,700"
-          stroke="#FFD700"
-          stroke-width="4"
-          fill="none"
-          stroke-dasharray="1000"
-          stroke-dashoffset="1000"/>
-      </svg>
-
-      <p class="instruction">Watch our journey…</p>
-
-      <audio autoplay loop>
-        <source src="train_sound.mp3">
-      </audio>
-    </div>
-  `;
-
-  const route = document.getElementById("route");
-  route.style.filter = "drop-shadow(0 0 12px #FFD700)";
-  route.style.strokeLinecap = "round";
-
-  let offset = 1000;
-
-  const draw = setInterval(() => {
-    offset -= 5;
-    route.style.strokeDashoffset = offset;
-
-    if (offset <= 0) {
-      clearInterval(draw);
-      document
-        .querySelector(".map-journey-room")
-        .addEventListener("click", enterArrivalRoom);
-    }
-  }, 16);
-
-  // Train light
-  const svg = document.querySelector(".journey-path");
-  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-
-  dot.setAttribute("r", "6");
-  dot.setAttribute("fill", "#FFD700");
-  dot.style.filter = "drop-shadow(0 0 10px #FFD700)";
-  svg.appendChild(dot);
-
-  let progress = 0;
-  const length = route.getTotalLength();
-
-  function moveTrain() {
-    progress += 3;
-    if (progress <= length) {
-      const point = route.getPointAtLength(progress);
-      dot.setAttribute("cx", point.x);
-      dot.setAttribute("cy", point.y);
-      requestAnimationFrame(moveTrain);
-    }
-  }
-
-  moveTrain();
-}
-function enterArrivalRoom() {
-  document.body.innerHTML = `
-    <div class="arrival-room">
-      <p class="arrival-text">
-        You’re here.<br><br>
-        Take a moment.
-      </p>
-
-      <button class="arrival-button">Step closer</button>
-    </div>
-  `;
-
-  document
-    .querySelector(".arrival-button")
-    .addEventListener("click", enterFinalProposalRoom);
-}
-function enterFinalProposalRoom() {
-  document.body.innerHTML = `
-     <div class="final-room">
-
-      <!-- Background -->
-      <img src="final_bg.png" class="final-bg" />
-
-      <!-- Characters -->
-      <img src="character1.png" class="character left" />
-      <!-- Right character container -->
-<div class="character-right-container">
-  <img src="character2.png" class="character right" />
-  <div class="rose-hitbox" onclick="revealMessage()"></div>
+  <p id="terraceError"></p>
 </div>
 
-      <!-- Message cloud (HIDDEN INITIALLY) -->
-      <div class="message-cloud" id="messageCloud">
-        <p>
-          Hello Baby Du.<br><br>
-          If this feels right to you,<br>
-          I’d like us to choose each other.
-        </p>
+      <audio id="ambience" autoplay loop>
+  <source src="night_ambience.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="bgm" autoplay loop>
+  <source src="soft_piano.mp3" type="audio/mpeg">
+</audio>
+
+    </div>
+  `;setTimeout(() => {
+  const ambience = document.getElementById("ambience");
+  const bgm = document.getElementById("bgm");
+
+  ambience.volume = 0.5; // night sounds
+  bgm.volume = 0.25;     // soft emotional layer
+}, 500);
+}
+function nextTerraceLine() {
+  const dialogue = document.getElementById("terraceDialogue");
+  const button = document.querySelector(".dialogue-box button");
+
+  dialogue.innerText = "How well do you know about this moment…";
+  button.style.display = "none";
+
+  document.getElementById("terraceAnswerBox").style.display = "block";
+}
+function checkTerraceAnswer(choice) {
+  const correctChoice = 2; // CHANGE THIS to 1, 2, or 3 later
+
+ if (choice === correctChoice) {
+  document.querySelector('.terrace-scene').classList.add('twinkle');
+  document.querySelector('.terrace-glow').classList.add('active');
+
+  setTimeout(() => {
+    stopAllAudio();                // 🔇 stop terrace sounds
+    document.querySelector('.terrace-scene').classList.add('fade-out');
+  }, 2000);
+
+  setTimeout(() => {
+    enterBeachMemory();           // 🌊 go to Room 2
+  }, 3500);
+} else {
+    document.getElementById("terraceError").innerText =
+      "Hmm… look at the sky again. You’ll remember.";
+  }
+}
+function stopAllAudio() {
+  const sounds = document.querySelectorAll("audio");
+  sounds.forEach(sound => {
+    sound.pause();
+    sound.currentTime = 0;
+  });
+}
+function enterBeachMemory() {
+  document.body.innerHTML = `
+    <div class="beach-scene">
+
+      <img src="beach_bg.png" class="beach-bg">
+
+      <div class="beach-dialogue">
+        <p id="beachDialogue">Do you remember this morning?</p>
+        <button onclick="nextBeachLine()">Tell me more</button>
       </div>
 
-      <!-- Sounds -->
-      <audio autoplay loop>
-        <source src="waves_final.mp3" type="audio/mpeg">
+      <div class="beach-answer-box" id="beachAnswerBox" style="display:none;">
+        <p>What were was special here?</p>
+
+        <div class="mcq-options">
+          <button onclick="checkBeachAnswer(1)">The sunrise</button>
+          <button onclick="checkBeachAnswer(2)">The waves</button>
+          <button onclick="checkBeachAnswer(3)">YOU</button>
+        </div>
+
+        <p id="beachError"></p>
+      </div>
+
+      <audio id="waves" autoplay loop>
+        <source src="waves.mp3" type="audio/mpeg">
       </audio>
 
-      <audio autoplay loop>
-        <source src="guitar_soft.mp3" type="audio/mpeg">
+      <audio id="morningAmbience" autoplay loop>
+        <source src="morning_ambience.mp3" type="audio/mpeg">
       </audio>
 
     </div>
   `;
+
+  setTimeout(() => {
+    document.getElementById("waves").volume = 0.5;
+    document.getElementById("morningAmbience").volume = 0.35;
+  }, 500);
 }
-function revealMessage() {
-  const cloud = document.getElementById("messageCloud");
-  if (cloud) {
-    cloud.classList.add("show");
+function nextBeachLine() {
+  document.getElementById("beachDialogue").innerText =
+    "It felt like the world was quiet… just us and the sea.";
+  
+  document.querySelector(".beach-dialogue button").style.display = "none";
+  document.getElementById("beachAnswerBox").style.display = "block";
+}
+function checkBeachAnswer(choice) {
+  const correctChoice = 3; // change later if needed
+
+  if (choice === correctChoice) {
+    document.querySelector('.beach-scene').classList.add('fade-to-memory');
+
+    const waves = document.getElementById("waves");
+const morning = document.getElementById("morningAmbience");
+
+let fadeAudio = setInterval(() => {
+  if (waves.volume > 0.05) waves.volume -= 0.05;
+  if (morning.volume > 0.05) morning.volume -= 0.05;
+}, 150);
+
+setTimeout(() => {
+  clearInterval(fadeAudio);
+  stopAllAudio();
+}, 2000);
+
+
+    setTimeout(() => {
+      enterCafeMemory(); // Room 3 (we build next)
+    }, 3000);
+
+  } else {
+    document.getElementById("beachError").innerText =
+      "Not quite… listen to the waves again 🌊";
   }
 }
+function enterCafeMemory() {
+  document.body.innerHTML = `
+    <div class="cafe-scene">
+      <img src="cafe-bg.png" class="scene-bg">
+
+      <div class="cafe-dialogue">
+        How late did we usually go back from here?
+      </div>
+
+      <div class="cafe-answer-box">
+        <button onclick="checkCafeAnswer(1)">5 PM</button>
+        <button onclick="checkCafeAnswer(2)">7 PM</button>
+        <button onclick="checkCafeAnswer(3)">9 PM</button>
+        <div id="cafeError" style="margin-top:8px;color:#ffb3b3;"></div>
+      </div>
+
+      <audio id="cafeAmbience" src="cafe-ambience.mp3" loop></audio>
+    </div>
+  `;
+
+  const cafeSound = document.getElementById("cafeAmbience");
+  cafeSound.volume = 0.6;
+  cafeSound.play();
+}
+function checkCafeAnswer(choice) {
+  const correctChoice = 2; // 7 PM
+
+  if (choice === correctChoice) {
+    const cafeSound = document.getElementById("cafeAmbience");
+
+    let fadeAudio = setInterval(() => {
+      if (cafeSound.volume > 0.05) cafeSound.volume -= 0.05;
+    }, 150);
+
+    document.querySelector('.cafe-scene').classList.add('fade-to-evening');
+
+    setTimeout(() => {
+      clearInterval(fadeAudio);
+      cafeSound.pause();
+      enterFinalRoom(); // Penultimate room
+    }, 3000);
+
+  } else {
+    document.getElementById("cafeError").innerText =
+      "Nooo… remember how dark it used to get when we left 🌆";
+  }
+}
+/* ================= FINAL SCENE SETUP ================= */
+
+function enterFinalRoom() {
+  document.body.innerHTML = `
+    <div class="final-room">
+
+      <img src="final_room_bg.png" class="final-bg blurred" id="finalBg">
+
+      <img src="heart.png" class="heart" id="heart">
+
+      <img src="envelope.png" class="envelope hidden" id="envelope">
+
+      <audio id="finalAmbience" autoplay loop>
+        <source src="final_ambience.mp3" type="audio/mpeg">
+      </audio>
+
+    </div>
+  `;
+
+  // 🔊 Ensure audio starts (browser safety)
+  const finalAudio = document.getElementById("finalAmbience");
+  finalAudio.volume = 0.6;
+  finalAudio.play().catch(() => {});
+
+  // ❤️ HEART CLICK
+  document.getElementById("heart").addEventListener("click", () => {
+    document.getElementById("heart").style.opacity = "0";
+    document.getElementById("finalBg").classList.remove("blurred");
+    document.getElementById("envelope").classList.remove("hidden");
+  });
+
+  // 📩 CREATE LETTER IMAGE (THIS WAS IN WRONG PLACE BEFORE)
+  const letterImg = document.createElement("img");
+  letterImg.src = "letter.png";
+  letterImg.className = "final-letter";
+  letterImg.id = "finalLetter";
+  document.body.appendChild(letterImg);
+
+  // 📩 ENVELOPE CLICK → SHOW LETTER
+  document.getElementById("envelope").addEventListener("click", () => {
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("finalLetter");
+
+    envelope.style.opacity = "0";
+    envelope.style.pointerEvents = "none";
+
+    setTimeout(() => {
+      letter.classList.add("show");
+    }, 500);
+  });
+}
+
