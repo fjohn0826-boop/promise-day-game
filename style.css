@@ -1,0 +1,633 @@
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Georgia, serif;
+  background: #f5efe6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.door {
+  text-align: center;
+  background: #fffaf3;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.quiet {
+  color: #7a5c3e;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid #c4a484;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #c4a484;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+#error {
+  color: #a14;
+  margin-top: 10px;
+}
+.room {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5efe6;
+}
+
+.note {
+  max-width: 420px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #5c4632;
+  background: #fffaf3;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.note {
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.room .note {
+  opacity: 1;
+  transform: translateY(0);
+}
+.note {
+  cursor: pointer;
+}
+
+.note::after {
+  content: "•";
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  opacity: 0.4;
+  font-size: 20px;
+}
+.enter-room {
+  margin-top: 20px;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid #c4a484;
+  color: #5a2e2e;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+.enter-room:hover {
+  background: #c4a484;
+  color: white;
+}
+.rose-room {
+  height: 100vh;
+  background: #f6ebe7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rose-card {
+  text-align: center;
+  background: #fff5f2;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  max-width: 360px;
+}
+
+.rose-card img {
+  filter: sepia(10%) brightness(0.95);
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.rose-card p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #5a2e2e;
+}
+/* --- Petals layer --- */
+.petals {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Individual petal */
+.petal {
+  position: absolute;
+  top: -10%;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 30% 30%, #f7b2c4, #d96b8a);
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0.8;
+  animation: fall linear infinite, sway ease-in-out infinite;
+}
+
+/* Falling motion */
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* Side-to-side drift */
+@keyframes sway {
+  0%, 100% {
+    margin-left: 0;
+  }
+  50% {
+    margin-left: 40px;
+  }
+}
+.rose-room {
+  position: relative;
+  overflow: hidden;
+}
+
+.rose-card {
+  position: relative;
+  z-index: 3;
+}
+
+.petals {
+  z-index: 1;
+}
+.ticket-room {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  color: #fff7f0;
+  font-family: 'Georgia', serif;
+}
+
+.desk {
+  position: relative;
+  text-align: center;
+}
+
+.ticket {
+  width: 220px;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 1s ease;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+  border-radius: 12px;
+}
+
+.instruction {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+.ticket-room {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Georgia', serif;
+  color: #fff7f0;
+}
+
+.room-background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.room-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  filter: brightness(0.85); /* slightly dim for coziness */
+}
+
+.ticket {
+  position: absolute;
+  bottom: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 1s ease;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+  border-radius: 12px;
+  z-index: 2;
+}
+
+.instruction {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  opacity: 0.85;
+  z-index: 2;
+}
+.map-journey-room {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+.map-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journey-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.instruction {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #fff7f0;
+  z-index: 3;
+}
+#route {
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #FFD700);
+}
+#route {
+  stroke-linecap: round;
+  stroke: #FFD700;
+  stroke-width: 4;
+  fill: none;
+
+  /* glow */
+  filter: drop-shadow(0 0 10px #FFD700) drop-shadow(0 0 15px #FFD700);
+  
+  /* animation for the moving dash effect */
+  stroke-dasharray: 1000; /* total length of the path */
+  stroke-dashoffset: 1000; /* start hidden */
+  animation: drawRoute 5s linear forwards;
+}
+
+@keyframes drawRoute {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* optional: subtle pulse glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px #FFD700) drop-shadow(0 0 15px #FFD700);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px #FFD700) drop-shadow(0 0 25px #FFD700);
+  }
+}
+.arrival-room {
+  position: relative;           /* 🔑 THIS IS CRITICAL */
+  overflow: hidden;             /* keeps waves inside */
+
+  height: 100vh;
+  width: 100vw;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("beach_bg.png") center/cover no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: #f5f0e6;
+}
+
+.arrival-text,
+.arrival-button {
+  position: relative;
+  z-index: 5;
+}
+
+.arrival-button {
+  padding: 12px 26px;
+  font-size: 1rem;
+  background: transparent;
+  color: #f5f0e6;
+  border: 1px solid #f5f0e6;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+  animation-delay: 2s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+.wave-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 200%;
+  height: 100%;
+
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.22) 0px,
+    rgba(255,255,255,0.12) 4px,
+    rgba(255,255,255,0.04) 9px,
+    transparent 15px
+  );
+
+  opacity: 0.4;
+
+  animation: waveMotion 24s linear infinite;
+}
+
+@keyframes waveMotion {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-25%) translateY(8px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.wind {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.04), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.03), transparent 50%);
+
+  animation: windDrift 12s ease-in-out infinite;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+@keyframes windDrift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(25px); }
+  100% { transform: translateX(0); }
+}
+.water-zone {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45%;
+  overflow: hidden;
+
+  /* THIS is the key */
+  mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 70%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 70%,
+    transparent 100%
+  );
+}
+.water-zone::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+  pointer-events: none;
+}
+/* ================================
+   FINAL ROOM CONTAINER
+================================ */
+
+.final-room {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+/* SKY */
+.sky-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: url("sky_bg.png") center bottom / cover no-repeat;
+  z-index: 1;
+}
+
+/* OCEAN */
+.ocean-layer {
+  position: absolute;
+  top: 55%;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: url("ocean_bg.png") center top / cover repeat-x;
+  animation: oceanMove 14s linear infinite;
+  z-index: 2;
+}
+
+/* SHORE */
+.shore-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  background: url("shore_bg.png") center bottom / cover no-repeat;
+  z-index: 3;
+}
+
+/* PROPS (you, rose, guitarist) */
+.props-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("props_bg.png") center bottom / contain no-repeat;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* OCEAN MOTION */
+@keyframes oceanMove {
+  from { background-position-x: 0; }
+  to   { background-position-x: -1000px; }
+}
+.final-room {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.final-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.character {
+  position: absolute;
+  bottom: 0;
+  height: 60%;
+}
+
+.character.left {
+  left: 10%;
+  transform: translateX(-50%) scale(1);
+}
+
+.character.right {
+  left: 52%;                          /* nudges you slightly toward center */
+  transform: translateX(-50%) scale(1);  /* very subtle size increase */
+}
+/* Rose click area */
+.rose-hitbox {
+  position: relative;
+  width: 60px;             /* small, matches rose size */
+  height: 60px;
+  
+  bottom: 60%;           /* adjust vertically over hand */
+  left: 27%;               /* adjust horizontally */
+  
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 7;
+
+  /* subtle glow animation */
+  box-shadow: 0 0 0 rgba(255,200,150,0);
+  animation: hitboxGlow 2.5s ease-in-out infinite;
+}
+@keyframes hitboxGlow {
+  0% {
+    box-shadow: 0 0 4px rgba(255,200,150,0.4);
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255,200,150,0.8);
+    transform: translateX(-50%) scale(1.05);
+  }
+  100% {
+    box-shadow: 0 0 4px rgba(255,200,150,0.4);
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Message cloud */
+.message-cloud {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+
+  background: rgba(255, 255, 255, 0.92);
+  color: #2b2b2b;
+
+  padding: 28px 36px;
+  border-radius: 40px;
+
+  font-family: 'Georgia', serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: all 0.8s ease;
+  z-index: 8;
+}
+
+/* Visible state */
+.message-cloud.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.character-right-container {
+  position: absolute;
+  bottom: 1%;           /* feet on sand */
+  left: 50%;
+  transform: translateX(-50%);
+  height: 65vh;         /* matches character image height */
+  width: auto;
+  z-index: 6;
+}
+.character.right {
+  position: relative;   /* relative to container now */
+  width: auto;
+  height: 75%;         /* fills container height */
+}
+
